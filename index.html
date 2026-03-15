@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>TODO</h1>
+      <button class="theme-toggle" id="themeToggle" aria-label="テーマ切替">☀️</button>
+    </header>
+
+    <div class="input-section">
+      <form class="input-form" id="inputForm">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="todoInput"
+            class="todo-input"
+            placeholder="新しいタスクを入力..."
+            maxlength="200"
+            autocomplete="off"
+          />
+          <select id="prioritySelect" class="priority-select" aria-label="優先度">
+            <option value="normal">通常</option>
+            <option value="high">高</option>
+            <option value="low">低</option>
+          </select>
+          <button type="submit" class="add-btn" aria-label="追加">
+            <span>＋</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">すべて</button>
+      <button class="filter-btn" data-filter="active">未完了</button>
+      <button class="filter-btn" data-filter="completed">完了</button>
+    </div>
+
+    <main class="todo-list-container">
+      <ul class="todo-list" id="todoList">
+        <!-- items rendered by JS -->
+      </ul>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">📋</div>
+        <p>タスクがありません</p>
+      </div>
+    </main>
+
+    <footer class="footer" id="footer" hidden>
+      <span class="todo-count" id="todoCount"></span>
+      <button class="clear-btn" id="clearCompleted">完了済みを削除</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
